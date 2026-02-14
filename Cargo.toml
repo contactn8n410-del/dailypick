@@ -1,0 +1,23 @@
+[package]
+name = "dailypick"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+solana-program = { version = "1.18", default-features = false }
+# SPL deps only needed for ExtraAccountMetaList init
+spl-transfer-hook-interface = "0.6"
+spl-tlv-account-resolution = "0.6"
+spl-discriminator = "0.2"
+blake3 = { version = ">=1.5, <1.7", default-features = false }
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+strip = true
+overflow-checks = false
+panic = "abort"
